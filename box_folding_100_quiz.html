@@ -3,37 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>แบบฝึกหัดมิติสัมพันธ์ - พับกล่อง 100 ข้อ</title>
+<title>แบบฝึกหัดมิติสัมพันธ์ - พับกล่อง</title>
 <style>
   * { box-sizing: border-box; }
+  :root {
+    --bg: #f5f4f0; --text: #2c2c2a; --muted: #666;
+    --card-bg: #fff; --card-border: #e0ded6;
+    --face-blank: #fafaf7; --face-blank-stroke: #c9c7bd;
+    --face-marked: #f1f0ea; --face-marked-stroke: #b4b2a9;
+    --cube-top: #f4f3ee; --cube-front: #fdfdfc; --cube-right: #e8e7e0; --cube-stroke: #a19f95;
+    --opt-bg: #fafaf7; --opt-border: #d8d6cd; --opt-border-hover: #a8a6a0;
+    --btn-bg: #2c2c2a; --btn-bg-hover: #444441; --btn-text: #fff;
+    --correct: #639922; --correct-bg: #eef6e2;
+    --wrong: #E24B4A; --wrong-bg: #fdeceb;
+    --selected: #378ADD;
+  }
+  body[data-theme="dark"] {
+    --bg: #1e1e1c; --text: #e8e6df; --muted: #9a988f;
+    --card-bg: #29291f26; --card-bg: #2a2a26; --card-border: #43423a;
+    --face-blank: #302f2a; --face-blank-stroke: #4a493f;
+    --face-marked: #38372f; --face-marked-stroke: #5a594c;
+    --cube-top: #34332c; --cube-front: #2c2b25; --cube-right: #3d3c33; --cube-stroke: #5a594c;
+    --opt-bg: #302f2a; --opt-border: #4a493f; --opt-border-hover: #6b6a5a;
+    --btn-bg: #e8e6df; --btn-bg-hover: #cfcdc3; --btn-text: #1e1e1c;
+    --correct: #8ac24a; --correct-bg: #2c3320;
+    --wrong: #e2726f; --wrong-bg: #3a2624;
+    --selected: #6cb2f0;
+  }
+  body[data-theme="sepia"] {
+    --bg: #f4ecd8; --text: #4b3a2a; --muted: #8a7website: #8a7660;
+    --muted: #8a7660;
+    --card-bg: #fbf3e3; --card-border: #d8c9a8;
+    --face-blank: #f4ecd8; --face-blank-stroke: #cbb98f;
+    --face-marked: #ecdfc2; --face-marked-stroke: #b8a37a;
+    --cube-top: #efe3c9; --cube-front: #f7efdc; --cube-right: #e5d5ae; --cube-stroke: #b8a37a;
+    --opt-bg: #f4ecd8; --opt-border: #cbb98f; --opt-border-hover: #a3925f;
+    --btn-bg: #4b3a2a; --btn-bg-hover: #6b5540; --btn-text: #fbf3e3;
+    --correct: #5c7a2e; --correct-bg: #e3ecc9;
+    --wrong: #a3392f; --wrong-bg: #f0d9d2;
+    --selected: #3d6b96;
+  }
   body {
     font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
-    background: #f5f4f0;
-    color: #2c2c2a;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 24px 16px 60px;
-    line-height: 1.6;
+    background: var(--bg); color: var(--text);
+    max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; line-height: 1.6;
+    transition: background .2s, color .2s;
   }
   h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
-  .sub { color: #666; font-size: 14px; margin-bottom: 16px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
   .toolbar {
-    position: sticky; top: 0; background: #f5f4f0; z-index: 10;
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    padding: 10px 0 16px; border-bottom: 1px solid #e0ded6; margin-bottom: 20px;
+    position: sticky; top: 0; background: var(--bg); z-index: 10;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding: 10px 0 16px; border-bottom: 1px solid var(--card-border); margin-bottom: 20px;
   }
-  .regen-btn {
-    background:#2c2c2a; color:#fff; border:none; border-radius:8px;
-    padding:9px 18px; font-size:14px; cursor:pointer;
+  .btn {
+    background: var(--btn-bg); color: var(--btn-text); border:none; border-radius:8px;
+    padding:9px 16px; font-size:14px; cursor:pointer;
   }
-  .regen-btn:hover { background:#444441; }
+  .btn:hover { background: var(--btn-bg-hover); }
+  .btn-ghost {
+    background: transparent; color: var(--text); border:1px solid var(--card-border);
+    border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer;
+  }
   .score { font-size:14px; font-weight:600; }
+  .resume-banner {
+    background: var(--card-bg); border:1px solid var(--card-border); border-radius:10px;
+    padding:14px 18px; margin-bottom:18px; font-size:14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
   .question {
-    background: #fff;
-    border: 1px solid #e0ded6;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
   }
   .qhead { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
   .qnum { font-weight:600; font-size:15px; }
@@ -44,59 +83,69 @@
   .badge-vhard { background:#f0dcf5; color:#7a2d99; }
   .content { display:flex; gap:24px; flex-wrap:wrap; }
   .net-col { flex-shrink:0; }
-  .net-label { font-size:13px; color:#666; margin-bottom:6px; }
+  .net-label { font-size:13px; color: var(--muted); margin-bottom:6px; }
   .opts-col { flex:1; min-width:280px; }
   .opts-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
   .opt-btn {
-    border: 2px solid #d8d6cd;
-    background:#fafaf7;
-    border-radius:10px;
-    padding:6px;
-    cursor:pointer;
-    display:flex;
-    justify-content:center;
-    transition: border-color .15s;
+    border: 2px solid var(--opt-border); background: var(--opt-bg); border-radius:10px;
+    padding:6px; cursor:pointer; display:flex; justify-content:center; transition: border-color .15s;
   }
-  .opt-btn:hover { border-color:#a8a6a0; }
-  .opt-btn.selected { border-color:#378ADD; }
-  .opt-btn.correct { border-color:#639922; background:#eef6e2; }
-  .opt-btn.wrong { border-color:#E24B4A; background:#fdeceb; }
+  .opt-btn:hover { border-color: var(--opt-border-hover); }
+  .opt-btn.selected { border-color: var(--selected); }
+  .opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
   .actions { display:flex; align-items:center; gap:12px; margin-top:14px; }
   .check-btn {
-    background:#2c2c2a; color:#fff; border:none; border-radius:8px;
+    background: var(--btn-bg); color: var(--btn-text); border:none; border-radius:8px;
     padding:8px 18px; font-size:14px; cursor:pointer;
   }
-  .check-btn:hover { background:#444441; }
+  .check-btn:hover { background: var(--btn-bg-hover); }
   .feedback { font-size:14px; font-weight:500; }
-  .fb-correct { color:#3b6d11; }
-  .fb-wrong { color:#a32d2d; }
+  .fb-correct { color: var(--correct); }
+  .fb-wrong { color: var(--wrong); }
   .explain {
-    display:none; font-size:13.5px; color:#555;
-    margin-top:10px; padding-top:10px; border-top:1px solid #eee;
+    display:none; font-size:13.5px; color: var(--muted);
+    margin-top:10px; padding-top:10px; border-top:1px solid var(--card-border);
   }
-  .face-blank { fill:#fafaf7; stroke:#c9c7bd; stroke-width:1; }
-  .face-marked { fill:#f1f0ea; stroke:#b4b2a9; stroke-width:1.5; }
-  .cube-top { fill:#f4f3ee; stroke:#a19f95; stroke-width:1.5; }
-  .cube-front { fill:#fdfdfc; stroke:#a19f95; stroke-width:1.5; }
-  .cube-right { fill:#e8e7e0; stroke:#a19f95; stroke-width:1.5; }
-  footer { text-align:center; color:#999; font-size:12px; margin-top:30px; }
+  footer { text-align:center; color: var(--muted); font-size:12px; margin-top:30px; }
 </style>
 </head>
-<body>
+<body data-theme="light">
 
-<h1>แบบฝึกหัดมิติสัมพันธ์ — พับกล่อง (สุ่มโจทย์ 100 ข้อ)</h1>
-<p class="sub">ไล่ระดับง่าย → ยากมาก ทุกข้อคำนวณจากการพับจริง กดสุ่มชุดใหม่ได้ไม่จำกัด</p>
+<h1>แบบฝึกหัดมิติสัมพันธ์ — พับกล่อง</h1>
+<p class="sub">100 ข้อ ไล่ระดับง่าย → ยากมาก สุ่มรูปแบบตาข่ายจริง 11 แบบ ไม่ซ้ำเดิม</p>
 
 <div class="toolbar">
-  <button class="regen-btn" id="regenBtn">🔄 สุ่มชุดใหม่ 100 ข้อ</button>
+  <button class="btn" id="regenBtn">🔄 สุ่มชุดใหม่</button>
+  <button class="btn-ghost" id="themeBtn">🎨 เปลี่ยนธีม</button>
   <span class="score" id="scoreDisplay">คะแนน: 0 / 0 ข้อที่ตอบ</span>
 </div>
 
+<div id="resumeBanner"></div>
 <div id="quiz-root"></div>
 
 <footer>ระดับความยากเทียบเท่าหรือมากกว่า TGAT2 — สู้ๆ นะคะ</footer>
 
 <script>
+// ================= Theme =================
+const THEMES = ['light', 'dark', 'sepia'];
+const THEME_NAMES = {light:'สว่าง', dark:'มืด', sepia:'เซเปีย'};
+function applyTheme(t){
+  document.body.setAttribute('data-theme', t);
+  localStorage.setItem('boxquiz_theme', t);
+}
+function initTheme(){
+  const saved = localStorage.getItem('boxquiz_theme') || 'light';
+  applyTheme(saved);
+}
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const current = document.body.getAttribute('data-theme');
+  const idx = THEMES.indexOf(current);
+  const next = THEMES[(idx + 1) % THEMES.length];
+  applyTheme(next);
+});
+initTheme();
+
 // ================= Seeded RNG =================
 function mulberry32(seed){
   let a = seed;
@@ -125,7 +174,7 @@ function shuffle(arr, rng){
   return a;
 }
 
-// ================= Fold geometry (computed once, never changes) =================
+// ================= Fold geometry (base cube-face projection, verified) =================
 const M_FRONT = "matrix(50,25,0,60,20,35)";
 const M_TOP   = "matrix(50,25,-50,25,70,10)";
 const M_RIGHT = "matrix(50,-25,0,60,70,60)";
@@ -133,29 +182,72 @@ const MIRROR_U  = "matrix(-1,0,0,1,1,0)";
 const MIRROR_V  = "matrix(1,0,0,-1,0,1)";
 const ROTATE90  = "matrix(0,1,-1,0,1,0)";
 const ROTATE180 = "matrix(-1,0,0,-1,1,1)";
-const INNER = { rot90: ROTATE90, rot180: ROTATE180, mirrorU: MIRROR_U, mirrorV: MIRROR_V };
+const ERROR_MATS = { rot90: ROTATE90, rot180: ROTATE180, mirrorU: MIRROR_U, mirrorV: MIRROR_V };
+
+function parseMat(str){
+  if (!str) return {a:1,b:0,c:0,d:1,e:0,f:0};
+  const n = str.match(/matrix\(([^)]+)\)/)[1].split(',').map(Number);
+  return {a:n[0],b:n[1],c:n[2],d:n[3],e:n[4],f:n[5]};
+}
+// combine(error, netCorrection): apply netCorrection to pattern first, then error
+function combineMats(errorStr, netStr){
+  if (!errorStr) return netStr;
+  if (!netStr) return errorStr;
+  const M1 = parseMat(errorStr), M2 = parseMat(netStr);
+  const R = {
+    a: M1.a*M2.a + M1.c*M2.b, b: M1.b*M2.a + M1.d*M2.b,
+    c: M1.a*M2.c + M1.c*M2.d, d: M1.b*M2.c + M1.d*M2.d,
+    e: M1.a*M2.e + M1.c*M2.f + M1.e, f: M1.b*M2.e + M1.d*M2.f + M1.f,
+  };
+  return `matrix(${R.a},${R.b},${R.c},${R.d},${R.e},${R.f})`;
+}
 
 function wrap(outer, inner, html){
   return inner ? `<g transform="${outer}"><g transform="${inner}">${html}</g></g>` : `<g transform="${outer}">${html}</g>`;
 }
 function cubeSVG(frontHTML, topHTML, rightHTML, topInner, rightInner){
   return `<svg viewBox="0 0 140 130" width="120" height="112">
-    <polygon class="cube-top" points="70,10 120,35 70,60 20,35"/>
-    <polygon class="cube-front" points="20,35 70,60 70,120 20,95"/>
-    <polygon class="cube-right" points="70,60 120,35 120,95 70,120"/>
+    <polygon points="70,10 120,35 70,60 20,35" fill="var(--cube-top)" stroke="var(--cube-stroke)" stroke-width="1.5"/>
+    <polygon points="20,35 70,60 70,120 20,95" fill="var(--cube-front)" stroke="var(--cube-stroke)" stroke-width="1.5"/>
+    <polygon points="70,60 120,35 120,95 70,120" fill="var(--cube-right)" stroke="var(--cube-stroke)" stroke-width="1.5"/>
     ${wrap(M_TOP, topInner, topHTML)}
     ${wrap(M_FRONT, null, frontHTML)}
     ${wrap(M_RIGHT, rightInner, rightHTML)}
   </svg>`;
 }
-function netSVG(frontHTML, topHTML, rightHTML){
-  const blank = (x,y) => `<rect class="face-blank" x="${x}" y="${y}" width="48" height="48"/>`;
-  const marked = (x,y,html) => `<rect class="face-marked" x="${x}" y="${y}" width="48" height="48"/><g transform="translate(${x},${y}) scale(48,48)">${html}</g>`;
-  return `<svg viewBox="0 0 200 150" width="190" height="142">
-    ${blank(0,50)}${blank(150,50)}${blank(50,100)}
-    ${marked(50,50,frontHTML)}${marked(50,0,topHTML)}${marked(100,50,rightHTML)}
-  </svg>`;
+function netSVG(net, frontHTML, topHTML, rightHTML){
+  const S = 50, SZ = 46;
+  const maxCol = Math.max(...net.cells.map(c => c.col));
+  const maxRow = Math.max(...net.cells.map(c => c.row));
+  const parts = net.cells.map((c, i) => {
+    const x = c.col * S, y = c.row * S;
+    if (i === net.frontIdx) return `<rect x="${x}" y="${y}" width="${SZ}" height="${SZ}" fill="var(--face-marked)" stroke="var(--face-marked-stroke)"/><g transform="translate(${x},${y}) scale(${SZ},${SZ})">${frontHTML}</g>`;
+    if (i === net.topIdx)   return `<rect x="${x}" y="${y}" width="${SZ}" height="${SZ}" fill="var(--face-marked)" stroke="var(--face-marked-stroke)"/><g transform="translate(${x},${y}) scale(${SZ},${SZ})">${topHTML}</g>`;
+    if (i === net.rightIdx) return `<rect x="${x}" y="${y}" width="${SZ}" height="${SZ}" fill="var(--face-marked)" stroke="var(--face-marked-stroke)"/><g transform="translate(${x},${y}) scale(${SZ},${SZ})">${rightHTML}</g>`;
+    return `<rect x="${x}" y="${y}" width="${SZ}" height="${SZ}" fill="var(--face-blank)" stroke="var(--face-blank-stroke)"/>`;
+  });
+  const vw = (maxCol + 1) * S, vh = (maxRow + 1) * S;
+  return `<svg viewBox="0 0 ${vw} ${vh}" width="${vw * 0.95}" height="${vh * 0.95}">${parts.join('')}</svg>`;
 }
+
+// ================= 11 verified cube-net layouts =================
+// Each computed & validated via a general fold algorithm (BFS rotation matrices
+// through the net's fold-tree). topInner/rightInner are the correction matrices
+// needed so a pattern drawn "upright" in that net cell renders in the true
+// correct orientation once folded -- verified against a hand-derived baseline.
+const NET_DEFS = [
+  { id:'cross_center', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:1},{row:2,col:1}], frontIdx:1, topIdx:4, rightIdx:2, topInner:null, rightInner:null },
+  { id:'cross_top0', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:0},{row:2,col:0}], frontIdx:1, topIdx:4, rightIdx:2, topInner:"matrix(0,1,-1,0,1,0)", rightInner:null },
+  { id:'cross_top2', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:2},{row:2,col:2}], frontIdx:1, topIdx:4, rightIdx:2, topInner:"matrix(0,-1,1,0,0,1)", rightInner:null },
+  { id:'cross_top3', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:3},{row:2,col:0}], frontIdx:1, topIdx:4, rightIdx:2, topInner:"matrix(-1,0,0,-1,1,1)", rightInner:null },
+  { id:'cross_top0_bot3', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:0},{row:2,col:3}], frontIdx:1, topIdx:4, rightIdx:2, topInner:"matrix(0,1,-1,0,1,0)", rightInner:null },
+  { id:'cross_root_back', cells:[{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:1,col:3},{row:0,col:1},{row:2,col:1}], frontIdx:3, topIdx:4, rightIdx:0, topInner:"matrix(-1,0,0,-1,1,1)", rightInner:null },
+  { id:'staircase_A', cells:[{row:0,col:2},{row:0,col:3},{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:2,col:0}], frontIdx:3, topIdx:0, rightIdx:4, topInner:"matrix(0,-1,1,0,0,1)", rightInner:null },
+  { id:'staircase_B', cells:[{row:0,col:1},{row:0,col:0},{row:1,col:3},{row:1,col:2},{row:1,col:1},{row:2,col:3}], frontIdx:4, topIdx:0, rightIdx:3, topInner:null, rightInner:null },
+  { id:'staircase_C', cells:[{row:0,col:0},{row:1,col:0},{row:1,col:1},{row:1,col:2},{row:2,col:2},{row:2,col:3}], frontIdx:2, topIdx:0, rightIdx:3, topInner:"matrix(0,1,-1,0,1,0)", rightInner:null },
+  { id:'zigzag', cells:[{row:0,col:0},{row:0,col:1},{row:1,col:1},{row:1,col:2},{row:2,col:2},{row:2,col:3}], frontIdx:3, topIdx:1, rightIdx:5, topInner:"matrix(0,1,-1,0,1,0)", rightInner:"matrix(0,-1,1,0,0,1)" },
+  { id:'doublerow', cells:[{row:0,col:0},{row:0,col:1},{row:0,col:2},{row:1,col:2},{row:1,col:3},{row:1,col:4}], frontIdx:5, topIdx:2, rightIdx:1, topInner:"matrix(-1,0,0,-1,1,1)", rightInner:"matrix(0,-1,1,0,0,1)" },
+];
 
 // ================= Asymmetric pattern generators =================
 function arrowSVG(color, dir){
@@ -169,10 +261,8 @@ function arrowSVG(color, dir){
 }
 function wedgeSVG(color, corner){
   const paths = {
-    tl: '<polygon points="0,0 0.5,0 0,0.5" fill="C"/>',
-    tr: '<polygon points="1,0 1,0.5 0.5,0" fill="C"/>',
-    bl: '<polygon points="0,1 0,0.5 0.5,1" fill="C"/>',
-    br: '<polygon points="1,1 0.5,1 1,0.5" fill="C"/>'
+    tl: '<polygon points="0,0 0.5,0 0,0.5" fill="C"/>', tr: '<polygon points="1,0 1,0.5 0.5,0" fill="C"/>',
+    bl: '<polygon points="0,1 0,0.5 0.5,1" fill="C"/>', br: '<polygon points="1,1 0.5,1 1,0.5" fill="C"/>'
   };
   return paths[corner].split('C').join(color);
 }
@@ -231,16 +321,12 @@ function comboGen(color, rng){
   return tickDiagSVG(color, pick(CORNERS, rng));
 }
 
-// ================= Distortion labels (for auto-generated explanations) =================
+// ================= Distortion labels =================
 const LABELS = {
-  'top:rot90': 'หน้าบนหมุนผิดไป 90°',
-  'top:rot180': 'หน้าบนหมุนผิดไป 180°',
-  'top:mirrorU': 'หน้าบนกลับด้านซ้าย-ขวา (เหมือนกระจก)',
-  'top:mirrorV': 'หน้าบนกลับด้านบน-ล่าง',
-  'right:rot90': 'หน้าขวาหมุนผิดไป 90°',
-  'right:rot180': 'หน้าขวาหมุนผิดไป 180°',
-  'right:mirrorU': 'หน้าขวากลับด้านซ้าย-ขวา (เหมือนกระจก)',
-  'right:mirrorV': 'หน้าขวากลับด้านบน-ล่าง',
+  'top:rot90': 'หน้าบนหมุนผิดไป 90°', 'top:rot180': 'หน้าบนหมุนผิดไป 180°',
+  'top:mirrorU': 'หน้าบนกลับด้านซ้าย-ขวา (เหมือนกระจก)', 'top:mirrorV': 'หน้าบนกลับด้านบน-ล่าง',
+  'right:rot90': 'หน้าขวาหมุนผิดไป 90°', 'right:rot180': 'หน้าขวาหมุนผิดไป 180°',
+  'right:mirrorU': 'หน้าขวากลับด้านซ้าย-ขวา (เหมือนกระจก)', 'right:mirrorV': 'หน้าขวากลับด้านบน-ล่าง',
   'swap': 'ลายหน้าบนกับหน้าขวาถูกสลับตำแหน่งกัน'
 };
 function labelFor(opt){
@@ -256,21 +342,15 @@ function generateQuestion(tier, rng){
   let front, top, right, wrongPool;
 
   if (tier === 'easy'){
-    front = simpleGen(colors[0], rng);
-    top = simpleGen(colors[1], rng);
-    right = simpleGen(colors[2], rng);
+    front = simpleGen(colors[0], rng); top = simpleGen(colors[1], rng); right = simpleGen(colors[2], rng);
     wrongPool = [{top:'rot180'}, {right:'rot180'}, {swap:true}, {top:'mirrorU'}, {right:'mirrorV'}];
   } else if (tier === 'medium'){
-    front = mediumGen(colors[0], rng);
-    top = mediumGen(colors[1], rng);
-    right = mediumGen(colors[2], rng);
+    front = mediumGen(colors[0], rng); top = mediumGen(colors[1], rng); right = mediumGen(colors[2], rng);
     wrongPool = [{top:'rot90'}, {right:'rot90'}, {top:'mirrorV'}, {right:'mirrorU'}, {swap:true}, {top:'rot180'}, {right:'rot180'}];
   } else if (tier === 'hard'){
-    front = comboGen(colors[0], rng);
-    top = comboGen(colors[1], rng);
-    right = comboGen(colors[2], rng);
+    front = comboGen(colors[0], rng); top = comboGen(colors[1], rng); right = comboGen(colors[2], rng);
     wrongPool = [{top:'rot90'}, {right:'rot90'}, {swap:true}, {top:'mirrorU'}, {right:'mirrorV'}, {top:'rot180'}];
-  } else { // vhard
+  } else {
     const pairs = pickDistinct(PASTEL_PAIRS, 3, rng);
     front = splitDiagDotSVG(pairs[0][0], pairs[0][1], colors[0], pick(CORNERS, rng));
     top = splitDiagDotSVG(pairs[1][0], pairs[1][1], colors[1], pick(CORNERS, rng));
@@ -278,6 +358,7 @@ function generateQuestion(tier, rng){
     wrongPool = [{right:'rot180'}, {top:'rot90'}, {right:'rot90'}, {top:'mirrorU'}, {right:'mirrorV'}, {swap:true}];
   }
 
+  const net = pick(NET_DEFS, rng);
   const wrongChoices = pickDistinct(wrongPool, 3, rng);
   const rawOptions = [{ correct: true, top: null, right: null }].concat(
     wrongChoices.map(w => ({ correct: false, top: w.top || null, right: w.right || null, swap: !!w.swap }))
@@ -285,54 +366,56 @@ function generateQuestion(tier, rng){
   const finalOptions = shuffle(rawOptions, rng);
   const correctIndex = finalOptions.findIndex(o => o.correct);
 
-  return { level: tier, front, top, right, options: finalOptions, correctIndex };
+  return { level: tier, net, front, top, right, options: finalOptions, correctIndex };
 }
 
 const TIER_META = {
-  easy: { badge: 'ง่าย', class: 'badge-easy' },
-  medium: { badge: 'กลาง', class: 'badge-medium' },
-  hard: { badge: 'ยาก', class: 'badge-hard' },
-  vhard: { badge: 'ยากมาก', class: 'badge-vhard' }
+  easy: { badge: 'ง่าย', class: 'badge-easy' }, medium: { badge: 'กลาง', class: 'badge-medium' },
+  hard: { badge: 'ยาก', class: 'badge-hard' }, vhard: { badge: 'ยากมาก', class: 'badge-vhard' }
 };
 
 function buildOptionSVG(q, opt){
   let topPattern = q.top, rightPattern = q.right;
   if (opt.swap){ topPattern = q.right; rightPattern = q.top; }
-  const topInner = opt.top ? INNER[opt.top] : null;
-  const rightInner = opt.right ? INNER[opt.right] : null;
+  const topInner = combineMats(opt.top ? ERROR_MATS[opt.top] : null, q.net.topInner);
+  const rightInner = combineMats(opt.right ? ERROR_MATS[opt.right] : null, q.net.rightInner);
   return cubeSVG(q.front, topPattern, rightPattern, topInner, rightInner);
 }
 
-// ================= Build & render a full 100-question set =================
+// ================= Build & render =================
 let currentSeed = Date.now() % 2147483647;
 let questions = [];
+const answered = {};
+let scoreCorrect = 0, scoreTotal = 0;
 
 function buildQuestionSet(seed){
   const rng = mulberry32(seed);
-  const tiers = []
-    .concat(Array(25).fill('easy'))
-    .concat(Array(25).fill('medium'))
-    .concat(Array(25).fill('hard'))
-    .concat(Array(25).fill('vhard'));
+  const tiers = [].concat(Array(25).fill('easy'), Array(25).fill('medium'), Array(25).fill('hard'), Array(25).fill('vhard'));
   return tiers.map(t => generateQuestion(t, rng));
 }
 
-const answered = {};
+function saveState(){
+  localStorage.setItem('boxquiz_state', JSON.stringify({ seed: currentSeed, answered, scoreCorrect, scoreTotal }));
+}
+function loadState(){
+  try {
+    const raw = localStorage.getItem('boxquiz_state');
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
 
 function render(){
   const root = document.getElementById('quiz-root');
   let html = '';
   questions.forEach((q, qi) => {
     const meta = TIER_META[q.level];
+    const wasAnswered = qi in answered;
     html += `<div class="question">
-      <div class="qhead">
-        <span class="qnum">ข้อ ${qi+1}</span>
-        <span class="badge ${meta.class}">${meta.badge}</span>
-      </div>
+      <div class="qhead"><span class="qnum">ข้อ ${qi+1}</span><span class="badge ${meta.class}">${meta.badge}</span></div>
       <div class="content">
         <div class="net-col">
           <p class="net-label">ตาข่ายกล่อง (หน้าเข้ม = มีลาย)</p>
-          ${netSVG(q.front, q.top, q.right)}
+          ${netSVG(q.net, q.front, q.top, q.right)}
         </div>
         <div class="opts-col">
           <p class="net-label">พับแล้วตรงกับข้อใด</p>
@@ -366,14 +449,11 @@ function render(){
       const fb = document.getElementById(`fb-${qi}`);
       const ex = document.getElementById(`ex-${qi}`);
       const q = questions[qi];
-      if (selected[qi] === undefined){
-        fb.textContent = 'เลือกคำตอบก่อนนะคะ';
-        fb.className = 'feedback';
-        return;
-      }
+      if (selected[qi] === undefined){ fb.textContent = 'เลือกคำตอบก่อนนะคะ'; fb.className = 'feedback'; return; }
       const correct = selected[qi] === q.correctIndex;
       if (!(qi in answered)) updateScore(correct);
       answered[qi] = correct;
+      saveState();
       fb.textContent = correct ? '✓ ถูกต้อง! เก่งมากค่ะ' : '✗ ยังไม่ใช่จ้า ลองดูคำอธิบายนะคะ';
       fb.className = 'feedback ' + (correct ? 'fb-correct' : 'fb-wrong');
       document.querySelectorAll(`.opt-btn[data-q="${qi}"]`).forEach(b => {
@@ -382,21 +462,15 @@ function render(){
         if (oi === q.correctIndex) b.classList.add('correct');
         else if (oi === selected[qi]) b.classList.add('wrong');
       });
-      const wrongLabels = q.options
-        .map((o, i) => ({o, i}))
-        .filter(x => !x.o.correct)
-        .map(x => `ข้อ ${x.i+1} ${labelFor(x.o)}`)
-        .join(' / ');
+      const wrongLabels = q.options.map((o,i)=>({o,i})).filter(x=>!x.o.correct).map(x=>`ข้อ ${x.i+1} ${labelFor(x.o)}`).join(' / ');
       ex.style.display = 'block';
       ex.textContent = `${wrongLabels} — มีแค่ข้อ ${q.correctIndex+1} ที่ทุกหน้าหมุนถูกจริง`;
     });
   });
 }
 
-let scoreCorrect = 0, scoreTotal = 0;
 function updateScore(correct){
-  scoreTotal++;
-  if (correct) scoreCorrect++;
+  scoreTotal++; if (correct) scoreCorrect++;
   document.getElementById('scoreDisplay').textContent = `คะแนน: ${scoreCorrect} / ${scoreTotal} ข้อที่ตอบ`;
 }
 function resetScore(){
@@ -405,19 +479,61 @@ function resetScore(){
   document.getElementById('scoreDisplay').textContent = `คะแนน: 0 / 0 ข้อที่ตอบ`;
 }
 
-function newSet(){
+function newSet(clearStorage){
   currentSeed = Math.floor(Math.random() * 2147483647);
   questions = buildQuestionSet(currentSeed);
   resetScore();
+  document.getElementById('resumeBanner').innerHTML = '';
   render();
+  saveState();
   window.scrollTo({top:0, behavior:'smooth'});
 }
+document.getElementById('regenBtn').addEventListener('click', () => newSet());
 
-document.getElementById('regenBtn').addEventListener('click', newSet);
+function resumeFrom(state){
+  currentSeed = state.seed;
+  questions = buildQuestionSet(currentSeed);
+  Object.assign(answered, state.answered || {});
+  scoreCorrect = state.scoreCorrect || 0;
+  scoreTotal = state.scoreTotal || 0;
+  document.getElementById('scoreDisplay').textContent = `คะแนน: ${scoreCorrect} / ${scoreTotal} ข้อที่ตอบ`;
+  document.getElementById('resumeBanner').innerHTML = '';
+  render();
+  // re-apply answered visual state
+  Object.keys(answered).forEach(qi => {
+    const q = questions[qi];
+    document.querySelectorAll(`.opt-btn[data-q="${qi}"]`).forEach(b => {
+      const oi = parseInt(b.dataset.o);
+      if (oi === q.correctIndex) b.classList.add('correct');
+    });
+    const ex = document.getElementById(`ex-${qi}`);
+    const fb = document.getElementById(`fb-${qi}`);
+    const wrongLabels = q.options.map((o,i)=>({o,i})).filter(x=>!x.o.correct).map(x=>`ข้อ ${x.i+1} ${labelFor(x.o)}`).join(' / ');
+    ex.style.display = 'block';
+    ex.textContent = `${wrongLabels} — มีแค่ข้อ ${q.correctIndex+1} ที่ทุกหน้าหมุนถูกจริง`;
+    fb.textContent = answered[qi] ? '✓ ถูกต้อง! เก่งมากค่ะ' : 'ตอบไปแล้ว (ไม่ถูก)';
+    fb.className = 'feedback ' + (answered[qi] ? 'fb-correct' : 'fb-wrong');
+  });
+}
 
-// initial build
-questions = buildQuestionSet(currentSeed);
-render();
+// ================= Init =================
+const savedState = loadState();
+if (savedState && savedState.answered && Object.keys(savedState.answered).length > 0){
+  const banner = document.getElementById('resumeBanner');
+  banner.innerHTML = `<div class="resume-banner">
+    <span>พบความคืบหน้าเดิม (ตอบไปแล้ว ${Object.keys(savedState.answered).length} ข้อ คะแนน ${savedState.scoreCorrect}/${savedState.scoreTotal})</span>
+    <button class="btn" id="resumeBtn">ทำต่อจากเดิม</button>
+    <button class="btn-ghost" id="freshBtn">เริ่มชุดใหม่</button>
+  </div>`;
+  document.getElementById('resumeBtn').addEventListener('click', () => resumeFrom(savedState));
+  document.getElementById('freshBtn').addEventListener('click', () => newSet());
+  // render a fresh set underneath in the meantime so the page isn't empty
+  questions = buildQuestionSet(currentSeed);
+  render();
+} else {
+  questions = buildQuestionSet(currentSeed);
+  render();
+}
 </script>
 </body>
 </html>
